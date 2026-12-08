@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anubhav Bhusal</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <header class="card-top">
+      <a href="#" class="brand-logo" aria-label="Anubhav home">
+        <svg viewBox="0 0 112 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.75" y="0.75" width="110.5" height="32.5" rx="16.25" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.2"/>
+          <circle cx="19" cy="17" r="3" fill="var(--accent)"/>
+          <text x="63" y="21.5" text-anchor="middle" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="16" letter-spacing="0.03em" fill="currentColor">anubhav.</text>
+        </svg>
+      </a>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <div class="avatar-wrap">
+      <img src="portrait.jpg" alt="Anubhav Bhusal" class="avatar" />
+    </div>
+
+    <h1>Anubhav Bhusal</h1>
+    <p class="subtitle">Science &amp; Writing &bull; Nepal</p>
+
+    <p class="bio">
+      Exploring science and life.
+    </p>
+
+    <nav class="links" aria-label="Social and contact links">
+      <a href="https://instagram.com/anubhavbhusal.0" target="_blank" rel="noopener noreferrer" class="link-item">
+        <span>Instagram</span>
+        <span class="handle">@anubhavbhusal.0</span>
+      </a>
+      <a href="https://facebook.com/iamanubhavb" target="_blank" rel="noopener noreferrer" class="link-item">
+        <span>Facebook</span>
+        <span class="handle">@iamanubhavb</span>
+      </a>
+      <a href="https://github.com/anubhavbhusal" target="_blank" rel="noopener noreferrer" class="link-item">
+        <span>GitHub</span>
+        <span class="handle">@anubhavbhusal</span>
+      </a>
+      <a href="https://linkedin.com/in/anubhavbhusal" target="_blank" rel="noopener noreferrer" class="link-item">
+        <span>LinkedIn</span>
+        <span class="handle">/in/anubhavbhusal</span>
+      </a>
+      <button type="button" class="link-item email-btn" id="copyEmail" data-email="anubhavbhusal37@gmail.com">
+        <span>Email</span>
+        <span class="handle" id="emailLabel">anubhavbhusal37@gmail.com</span>
+      </button>
+    </nav>
+  </main>
+
+  <footer class="page-footer">
+    <span class="footer-quote">&ldquo;Curiosity is the quietest form of courage.&rdquo;</span>
+    <span class="footer-copy">&copy; 2026 Anubhav Bhusal</span>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      root.classList.add('dark');
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      root.classList.toggle('dark');
+      localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    const copyBtn = document.getElementById('copyEmail');
+    const emailLabel = document.getElementById('emailLabel');
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email;
+      try {
+        await navigator.clipboard.writeText(email);
+        emailLabel.textContent = 'Copied!';
+        setTimeout(() => {
+          emailLabel.textContent = email;
+        }, 1800);
+      } catch {
+        window.location.href = 'mailto:' + email;
+      }
+    });
+  </script>
+</body>
+</html>
